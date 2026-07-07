@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promociones - Urban Style</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #1a1a1a;
+            padding: 18px 0 0 0;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #ffffff;
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        header ul.web {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            padding: 10px 0;
+            margin: 0;
+            flex-wrap: wrap;
+        }
+
+        header ul.web li a {
+            text-decoration: none;
+            color: #ffffff;
+            padding: 10px 16px;
+            font-size: 0.85em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        header ul.web li a i {
+            margin-right: 5px;
+            color: white;
+        }
+
+        header ul.web li a:hover,
+        header ul.web li a.activo {
+            color: #c8a96e;
+        }
+
+        /* ===== Promociones ===== */
+        .promo-wrapper {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 40px 30px;
+            background: #f7f5f2;
+            border-radius: 6px;
+            text-align: center;
+            flex: 1;
+            width: 100%;
+        }
+
+        .promo-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .promo-subtitulo {
+            color: #777;
+            font-size: 0.95em;
+            margin-bottom: 30px;
+        }
+
+        /* Caja animada con keyframes */
+        .caja-promo {
+            border: 2px dashed #c8a96e;
+            border-radius: 8px;
+            padding: 30px 25px;
+            max-width: 420px;
+            margin: 0 auto;
+            background: #fffaf0;
+            animation: pulso 2s ease-in-out infinite;
+        }
+
+        @keyframes pulso {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.85;
+                transform: scale(1.03);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .caja-promo h3 {
+            font-family: 'Playfair Display', serif;
+            color: #a8792f;
+            font-size: 1.5em;
+            margin: 0 0 12px 0;
+        }
+
+        .caja-promo p {
+            font-size: 0.95em;
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        .btn-cupon {
+            background: #1a1a1a;
+            color: #ffffff;
+            border: none;
+            padding: 12px 28px;
+            font-size: 0.9em;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-cupon:hover {
+            background: #c8a96e;
+            color: #1a1a1a;
+        }
+
+        .redes-promo {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            padding: 0;
+            margin: 40px 0 0 0;
+        }
+
+        .redes-promo li a {
+            color: #1a1a1a;
+            font-size: 1.6em;
+            transition: color 0.3s;
+        }
+
+        .redes-promo li a:hover {
+            color: #c8a96e;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        footer p {
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        footer ul.redes {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 0;
+            margin: 0;
+        }
+
+        footer ul.redes li a {
+            color: #ffffff;
+            font-size: 1.4em;
+            transition: color 0.3s;
+        }
+
+        footer ul.redes li a:hover {
+            color: #c8a96e;
+        }
+
+        /* ===== Media Queries ===== */
+        @media (max-width: 700px) {
+            .promo-wrapper {
+                margin: 30px 15px;
+                padding: 30px 18px;
+            }
+
+            header h1 {
+                font-size: 1.5em;
+                letter-spacing: 2px;
+            }
+
+            header ul.web li a {
+                padding: 8px 10px;
+                font-size: 0.75em;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .promo-wrapper {
+                max-width: 850px;
+            }
+
+            .caja-promo {
+                max-width: 500px;
+                padding: 40px 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>URBAN STYLE</h1>
+        <ul class="web">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="nosotros.html"><i class="fa-solid fa-users"></i> Nosotros</a></li>
+            <li><a href="blog.html"><i class="fa-solid fa-pen"></i> Blog</a></li>
+            <li><a href="galeria.html"><i class="fa-solid fa-image"></i> Galería</a></li>
+            <li><a href="video.html"><i class="fa-solid fa-video"></i> Videos</a></li>
+            <li><a href="promociones.html" class="activo"><i class="fa-solid fa-tags"></i> Promociones</a></li>
+            <li><a href="combos.html"><i class="fa-solid fa-shirt"></i> Combos</a></li>
+            <li><a href="contactos.html"><i class="fa-solid fa-envelope"></i> Contacto</a></li>
+        </ul>
+    </header>
+
+    <section class="promo-wrapper">
+        <h2 class="promo-titulo">🏷️ Promociones Exclusivas</h2>
+        <p class="promo-subtitulo">Estilo urbano al mejor precio. Válido mostrando esta pantalla en caja.</p>
+
+        <div class="caja-promo">
+            <h3>¡2x1 en Polos Oversize!</h3>
+            <p>Renueva tu closet con nuestra colección streetwear y combina como se te dé la gana.</p>
+            <button class="btn-cupon" onclick="mostrarCupon()">Reclamar Cupón</button>
+        </div>
+
+        <ul class="redes-promo">
+            <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-square-facebook"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-square-instagram"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-tiktok"></i></a></li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>© 2026 Urban Style - Todos los derechos reservados</p>
+        <ul class="redes">
+            <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-square-facebook"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-square-instagram"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-tiktok"></i></a></li>
+        </ul>
+    </footer>
+
+    <script>
+        function mostrarCupon() {
+            Swal.fire({
+                icon: 'success',
+                title: '¡Cupón Activado!',
+                text: 'Muestra el código en caja: URBAN-2026',
+                confirmButtonText: 'Entendido',
+                confirmButtonColor: '#1a1a1a'
+            });
+        }
+    </script>
+</body>
+
+</html>
